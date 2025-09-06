@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Imperial Steel Detailer Calculator</title>
+</head>
+<body>
+    <h1>Imperial Steel Detailer Calculator</h1>
+    <form method="POST">
+        <label>Mode:</label>
+        <select name="mode" onchange="this.form.submit()">
+            <option value="add">Addition</option>
+            <option value="divide">Equal Spaces</option>
+        </select>
+        <br><br>
+
+        <div id="add_mode">
+            <label>Enter lengths (comma separated):</label><br>
+            <input type="text" name="inputs" placeholder="12-5 1/2, 18'6&quot;, 5.5&quot;">
+        </div>
+
+        <div id="divide_mode">
+            <label>Length:</label><br>
+            <input type="text" name="length" placeholder="12-5 1/2"><br>
+            <label>Number of equal spaces:</label><br>
+            <input type="number" name="spaces" min="1" value="2">
+        </div>
+
+        <br>
+        <label>Output format:</label>
+        <select name="output_format">
+            <option value="feet_inches">Feet & Inches</option>
+            <option value="feet_inches_16">Feet & Inches (1/16)</option>
+            <option value="feet_inches_32">Feet & Inches (1/32)</option>
+            <option value="feet_inches_64">Feet & Inches (1/64)</option>
+            <option value="decimal_feet">Decimal Feet</option>
+            <option value="decimal_inches">Decimal Inches</option>
+        </select>
+        <br><br>
+        <button type="submit">Calculate</button>
+    </form>
+
+    {% if result %}
+        <h2>Result: {{ result }}</h2>
+    {% endif %}
+</body>
+</html>
